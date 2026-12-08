@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 8 - Basic Linux Command-Line Operations</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 8: Basic Linux Command-Line Operations</h1><div class='sub'>File management, directory navigation, file viewing and obtaining command help</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing and obtaining command help through the terminal.</p>
+<h2>Objective</h2><p>Establish foundational CLI skills: navigating the filesystem hierarchy, managing files and directories, inspecting text data and using built-in documentation to discover command parameters independently.</p>
+<h2>Learning Outcomes</h2><ul><li>Navigate the directory tree with absolute and relative paths using pwd, cd and ls.</li><li>Create (touch, mkdir), copy (cp), move/rename (mv) and remove (rm, rmdir) files and directories.</li><li>Inspect files using cat, less, head and tail.</li><li>Retrieve documentation using man, whatis, info and --help.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) terminal</li></ul>
+<h2>Procedure</h2>
+<p>1. Environment navigation and inspection</p>
+<pre>pwd
+ls
+ls -l       # permissions, sizes, dates
+ls -la      # include hidden files
+cd /tmp
+pwd
+cd ~</pre>
+<p>2. Directory and file creation</p>
+<pre>mkdir -p ~/cli_lab/notes ~/cli_lab/data
+cd ~/cli_lab
+touch notes/day1.txt notes/day2.txt data/dataset1.csv
+ls -R</pre>
+<p>3. File copying, moving and renaming</p>
+<pre>echo &quot;Linux CLI Fundamentals - Day 1 Notes&quot; &gt; notes/day1.txt
+echo &quot;Linux CLI Fundamentals - Day 2 Notes&quot; &gt; notes/day2.txt
+cp notes/day1.txt notes/day1_backup.txt
+mv notes/day1_backup.txt data/
+mv notes/day2.txt notes/day2_archived.txt
+ls -l notes data</pre>
+<p>4. Viewing file contents</p>
+<pre>cat notes/day1.txt
+cat -n notes/day1.txt notes/day2_archived.txt
+less /etc/services        # q to quit
+head -n 5 /etc/passwd
+tail -n 5 /etc/passwd</pre>
+<p>5. Obtaining command assistance and documentation</p>
+<pre>whatis cp
+whatis ls
+cp --help
+man mkdir                 # q to exit
+man -k &quot;directory&quot;</pre>
+<p>6. Directory and file removal (safe cleanup)</p>
+<pre>cd ~
+rm -i ~/cli_lab/data/day1_backup.txt ~/cli_lab/data/dataset1.csv
+rmdir ~/cli_lab/data
+rm -r -i ~/cli_lab</pre>
+<h2>Command quick-reference</h2>
+<table class="t"><tr><th>Category</th><th>Command</th><th>Function</th><th>Frequent options</th></tr><tr><td>Navigation</td><td>pwd</td><td>Print working directory</td><td>-</td></tr><tr><td></td><td>ls</td><td>List directory contents</td><td>-l, -a, -h</td></tr><tr><td></td><td>cd</td><td>Change directory</td><td>~ home, .. parent, - previous</td></tr><tr><td>Management</td><td>mkdir</td><td>Make directory</td><td>-p, -v</td></tr><tr><td></td><td>touch</td><td>Create empty file / update timestamp</td><td>-</td></tr><tr><td></td><td>cp</td><td>Copy files/directories</td><td>-r, -i</td></tr><tr><td></td><td>mv</td><td>Move or rename</td><td>-i, -v</td></tr><tr><td></td><td>rm</td><td>Remove files or directories</td><td>-r, -f, -i</td></tr><tr><td>Viewing</td><td>cat</td><td>Display entire file</td><td>-n</td></tr><tr><td></td><td>less</td><td>Interactive paginated viewer</td><td>-N; / search; q quit</td></tr><tr><td></td><td>head / tail</td><td>View top or bottom lines</td><td>-n &lt;count&gt;</td></tr><tr><td>Help</td><td>man</td><td>Comprehensive manual page</td><td>section numbers (man 1 ls)</td></tr><tr><td></td><td>whatis</td><td>One-line summary lookup</td><td>-</td></tr><tr><td></td><td>--help</td><td>Inline option summary</td><td>after almost any command</td></tr></table>
+<h2>Output</h2>
+<figure><img src="images/p8_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 8"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 8</figcaption></figure>
+<h2>Result</h2><p>File and directory management, navigation, viewing and help commands were executed successfully.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_7/Practical_7.html">&laquo; Practical 7</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_9/Practical_9.html">Practical 9 &raquo;</a></div></div></body></html>

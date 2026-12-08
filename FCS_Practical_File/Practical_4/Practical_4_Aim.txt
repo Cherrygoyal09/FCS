@@ -1,0 +1,44 @@
+PRACTICAL 4: Basic and User Status Commands
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options
+
+AIM
+To execute the basic and user status commands su, sudo, man, help, history,
+who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and
+clear along with their options.
+
+OBJECTIVE
+To introduce Linux system administration basics: user session management,
+privilege escalation, system health monitoring and terminal control, and to
+audit user activity and system resources.
+
+LEARNING OUTCOMES
+  1. Verify user context, IDs, groups and terminal sessions using whoami, id, who and tty.
+  2. Switch and elevate privileges securely using su and sudo.
+  3. Monitor system status using uname, uptime, free, hostname, date and cal.
+  4. Retrieve documentation and command history using man, help and history.
+  5. Manage the terminal display and restart the system using clear and reboot.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) terminal with sudo access
+
+KEY COMMANDS / TOPICS COVERED
+  - whoami, id, who, tty
+  - su, sudo
+  - uname, uptime, free, hostname, date, cal
+  - man, help, history
+  - clear, reboot
+
+FILES IN THIS FOLDER
+  - Practical_4.html  (full write-up: procedure, code, screenshots)
+  - Practical_4_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+The user-status, privilege, system-information, help and terminal-control
+commands were executed and their outputs observed.

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 4 - Basic and User Status Commands</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 4: Basic and User Status Commands</h1><div class='sub'>su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To execute the basic and user status commands su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear along with their options.</p>
+<h2>Objective</h2><p>To introduce Linux system administration basics: user session management, privilege escalation, system health monitoring and terminal control, and to audit user activity and system resources.</p>
+<h2>Learning Outcomes</h2><ul><li>Verify user context, IDs, groups and terminal sessions using whoami, id, who and tty.</li><li>Switch and elevate privileges securely using su and sudo.</li><li>Monitor system status using uname, uptime, free, hostname, date and cal.</li><li>Retrieve documentation and command history using man, help and history.</li><li>Manage the terminal display and restart the system using clear and reboot.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) terminal with sudo access</li></ul>
+<h2>i) User identity and session management</h2>
+<table class="t"><tr><th>Command</th><th>Description</th><th>Options</th></tr><tr><td>whoami</td><td>Displays the effective username of the session</td><td>-</td></tr><tr><td>id</td><td>Prints user and group information</td><td>-u UID only; -g primary GID; -G all group IDs; -n names instead of numbers (e.g. id -un)</td></tr><tr><td>who</td><td>Shows who is logged on</td><td>-H heading; -b last boot time; -a all details</td></tr><tr><td>tty</td><td>Prints the terminal file name (e.g. /dev/pts/0)</td><td>-s silent, exit status only</td></tr></table>
+<h2>ii) Privilege escalation</h2>
+<table class="t"><tr><th>Command</th><th>Description</th><th>Options</th></tr><tr><td>su</td><td>Switch to another user (e.g. su - developer)</td><td>- or -l login shell; -c run a single command</td></tr><tr><td>sudo</td><td>Run a command as root or another user (per /etc/sudoers)</td><td>-u user; -i login shell as root; -l list privileges; -v extend timeout; -k reset timestamp</td></tr></table>
+<h2>iii) System telemetry and environment</h2>
+<table class="t"><tr><th>Command</th><th>Description</th><th>Options</th></tr><tr><td>uname</td><td>System and kernel information</td><td>-a all; -s kernel name; -r release; -m architecture</td></tr><tr><td>uptime</td><td>How long the system has run, users and load averages (1, 5, 15 min)</td><td>-p pretty; -s since</td></tr><tr><td>free</td><td>Free and used RAM and swap</td><td>-h human-readable; -m MB; -g GB; -s N refresh every N seconds</td></tr><tr><td>hostname</td><td>Display or set the network name</td><td>-i address; -I all addresses; -f FQDN</td></tr><tr><td>date</td><td>Display or set date and time</td><td>-u UTC; +&quot;%Y-%m-%d %H:%M:%S&quot; custom format; -s set (root)</td></tr><tr><td>cal</td><td>Calendar in the terminal</td><td>-3 three months; -y whole year; -j Julian dates</td></tr></table>
+<h2>iv) Help and navigation aids</h2>
+<table class="t"><tr><th>Command</th><th>Description</th><th>Options</th></tr><tr><td>man</td><td>Manual pages: man [SECTION] COMMAND</td><td>-k keyword (apropos); -f command (whatis)</td></tr><tr><td>help</td><td>Help for bash built-in commands</td><td>-d short description; -m pseudo-manpage format</td></tr><tr><td>history</td><td>Show or manipulate shell history</td><td>N last N lines; -c clear; -d offset delete entry</td></tr></table>
+<h2>v) Terminal control and power management</h2>
+<table class="t"><tr><th>Command</th><th>Description</th><th>Options</th></tr><tr><td>clear</td><td>Clears the terminal screen</td><td>-x keep scrollback history</td></tr><tr><td>reboot</td><td>Restarts the system</td><td>-f force immediately; -p power off</td></tr></table>
+<h2>Output</h2>
+<figure><img src="images/p4_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 4"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 4</figcaption></figure>
+<h2>Result</h2><p>The user-status, privilege, system-information, help and terminal-control commands were executed and their outputs observed.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_3/Practical_3.html">&laquo; Practical 3</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_5/Practical_5.html">Practical 5 &raquo;</a></div></div></body></html>

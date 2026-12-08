@@ -1,0 +1,47 @@
+PRACTICAL 9: GitHub: Remote Repositories and Synchronisation
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Create and manage a GitHub repository; synchronise local and remote repositories using Git commands
+
+AIM
+To create and manage a GitHub repository and synchronise local and remote
+repositories using basic Git commands.
+
+OBJECTIVE
+Gain competence in remote version control with Git and GitHub: linking local
+repositories to remote hosts, publishing code snapshots, cloning repositories
+and synchronising changes across environments.
+
+LEARNING OUTCOMES
+  1. Create and configure a remote repository on GitHub.
+  2. Link a local repository to it using git remote add.
+  3. Publish commits with git push and set upstream tracking with -u.
+  4. Clone a remote repository using git clone.
+  5. Synchronise with git fetch and git pull.
+  6. Inspect remotes using git remote -v.
+
+REQUIREMENTS / TOOLS
+  - Git installed
+  - GitHub account
+  - SSH key or Personal Access Token (PAT) for authentication
+
+KEY COMMANDS / TOPICS COVERED
+  - git remote add origin, git remote -v
+  - git branch -M main
+  - git push -u origin main
+  - git clone
+  - git pull origin main, git fetch
+
+FILES IN THIS FOLDER
+  - Practical_9.html  (full write-up: procedure, code, screenshots)
+  - Practical_9_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+A GitHub repository was created, linked to a local repository, code was
+pushed, the repository was cloned, and changes were synchronised in both
+directions using push and pull.

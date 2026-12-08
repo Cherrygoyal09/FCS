@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 1 - Linux Installation, GCC Compiler and Makefile</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 1: Linux Installation, GCC Compiler and Makefile</h1><div class='sub'>a) Installation: Configuration &amp; Customisations of Linux</div><div class='sub'>b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program</div><div class='sub'>c) Time stamping, Automating the execution using makefile</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>(a) To install and configure a Linux distribution (Ubuntu) on an Oracle VirtualBox virtual machine. (b) To understand the GCC toolchain and compile and execute a C program on Linux. (c) To automate compilation of a multi-file C program using a Makefile.</p>
+<h2>Objective</h2><p>Install and configure Linux on a VirtualBox VM; understand how GCC turns C source into machine binaries (preprocessing, compilation, assembly, linking); and use make to rebuild only the files that changed.</p>
+<h2>Learning Outcomes</h2><ul><li>Prepare the environment: download and install Oracle VM VirtualBox and a Linux ISO (e.g. Ubuntu).</li><li>Configure the VM with suitable RAM, CPU cores and virtual disk size.</li><li>Boot from the ISO, complete the Linux setup wizard and create the initial user.</li><li>Explain the role and modular structure (Frontend, Middle-end, Backend) of GCC.</li><li>Differentiate the four stages of compilation: Preprocessing, Compilation, Assembly and Linking.</li><li>Use GCC flags (-E, -S, -c, -o, -Wall) and inspect intermediate files (.i, .s, .o).</li><li>Write a Makefile with targets, dependencies and a clean rule to automate the build.</li></ul>
+<h2>Requirements</h2><ul><li>Oracle VM VirtualBox</li><li>Ubuntu ISO image</li><li>GCC (build-essential) and make</li><li>Terminal / text editor (nano, vi)</li></ul>
+<h2>1(a) Installation, Configuration &amp; Customisation of Linux</h2>
+<p>Linux is a Unix-like operating system kernel developed by Linus Torvalds in 1991. It is open source (GNU GPL) and is the core of many distributions such as Ubuntu, Fedora, Debian and CentOS. It is widely used on servers, desktops, embedded systems, mobile devices and supercomputers because of its stability, security and performance.</p>
+<h2>Procedure for installation</h2>
+<ol><li>Download and install Oracle VirtualBox from https://www.virtualbox.org/ for your host operating system.</li><li>Choose a Linux distribution (Ubuntu, Fedora, Debian, CentOS ...) and download its ISO file from the official website.</li><li>Open VirtualBox, click New, select the type Linux and the version matching the distribution (e.g. Ubuntu 20.04).</li><li>Allocate RAM for the VM, leaving enough memory for the host system.</li><li>Select &#x27;Create a virtual hard disk now&#x27; and click Create.</li><li>Select the disk type VDI (VirtualBox Disk Image).</li><li>Choose &#x27;Dynamically allocated&#x27; (uses disk space only as needed) or &#x27;Fixed size&#x27; (allocates everything immediately).</li><li>Choose the disk location and size, then click Create.</li><li>Open Settings: System (boot order, EFI, IO APIC), Display (video memory, 3D acceleration) and Storage (attach the Linux ISO to the optical drive).</li><li>Click Start, follow the installer (language, keyboard, timezone, partitioning). After installation eject the ISO and restart the VM.</li></ol>
+<h2>Configuration and customisation of Linux (screenshots)</h2>
+<figure><img src="images/p1_vm_name.jpg" alt="Create Virtual Machine: name and operating system"><figcaption>Create Virtual Machine: name and operating system</figcaption></figure>
+<figure><img src="images/p1_vm_memory.jpg" alt="Allocating memory (RAM) to the VM"><figcaption>Allocating memory (RAM) to the VM</figcaption></figure>
+<figure><img src="images/p1_vm_harddisk.jpg" alt="Creating the virtual hard disk"><figcaption>Creating the virtual hard disk</figcaption></figure>
+<figure><img src="images/p1_vm_storage.jpg" alt="Storage on physical hard disk: dynamically allocated"><figcaption>Storage on physical hard disk: dynamically allocated</figcaption></figure>
+<figure><img src="images/p1_vm_filesize.jpg" alt="File location and size of the virtual disk"><figcaption>File location and size of the virtual disk</figcaption></figure>
+<figure><img src="images/p1_vm_settings.jpg" alt="VM Settings: System (boot order and processor)"><figcaption>VM Settings: System (boot order and processor)</figcaption></figure>
+<figure><img src="images/p1_vm_output.jpg" alt="Output: Ubuntu virtual machine created in VirtualBox"><figcaption>Output: Ubuntu virtual machine created in VirtualBox</figcaption></figure>
+<figure><img src="images/p1a_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 1(a)"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 1(a)</figcaption></figure>
+<h2>1(b) Introduction to GCC Compiler</h2>
+<p>GCC (GNU Compiler Collection) is a free, open-source suite of compilers developed by the GNU Project. It supports C, C++, Fortran, Ada and other languages, and aims to provide a high-performance, efficient and portable compiler infrastructure.</p>
+<h2>Installation of GCC on Linux</h2>
+<p>GCC comes with most Linux distributions. Verify it with:</p>
+<pre>gcc --version</pre>
+<p>If it is not installed:</p>
+<pre># Step 1: update the package list
+sudo apt update
+
+# Step 2: install build-essential (gcc, g++, make)
+sudo apt install build-essential
+
+# Step 3: verify the installation
+gcc --version</pre>
+<figure><img src="images/p1b_apt_update.jpg" alt="sudo apt update"><figcaption>sudo apt update</figcaption></figure>
+<figure><img src="images/p1b_apt_install.jpg" alt="sudo apt install build-essential"><figcaption>sudo apt install build-essential</figcaption></figure>
+<figure><img src="images/p1b_gcc_version.jpg" alt="gcc --version"><figcaption>gcc --version</figcaption></figure>
+<h2>Compilation and execution of a program</h2>
+<p>Create a file hello.c and put the code below in it:</p>
+<pre>#include&lt;stdio.h&gt;
+
+void main() {
+    printf(&quot;Hello&quot;);
+}</pre>
+<pre>gcc hello.c -o hello     # compile
+./hello                   # execute</pre>
+<figure><img src="images/p1b_compile_c.jpg" alt="Creating hello.c, compiling with gcc and running ./a.out"><figcaption>Creating hello.c, compiling with gcc and running ./a.out</figcaption></figure>
+<h2>Time stamping of files</h2>
+<p>File timestamps (access, modify, change, birth) are inspected with stat and changed with touch; make relies on these timestamps to decide what to rebuild.</p>
+<pre>touch g4.txt
+stat g4.txt
+touch -a -t 200001181025.16 g4.txt   # set access time
+touch -m -t 200001181025.16 g4.txt   # set modification time
+stat g4.txt</pre>
+<figure><img src="images/p1b_compile_a.jpg" alt="Creating a directory and file; ls and stat showing time stamps"><figcaption>Creating a directory and file; ls and stat showing time stamps</figcaption></figure>
+<figure><img src="images/p1b_compile_b.jpg" alt="touch -a / touch -m changing access and modify times, verified with stat"><figcaption>touch -a / touch -m changing access and modify times, verified with stat</figcaption></figure>
+<figure><img src="images/p1b_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 1(b)"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 1(b)</figcaption></figure>
+<h2>1(c) Automating the execution using a Makefile</h2>
+<p>Create the following five files, then write the Makefile.</p>
+<p>main.c</p>
+<pre>#include&lt;stdio.h&gt;
+#include &quot;calc.h&quot;
+
+void main()
+{
+    int a,b,c;
+    printf(&quot;Welcome to main\n&quot;);
+    a = add(3,4);
+    printf(&quot;sum is %d&quot;,a);
+    b = sub(3,2);
+    printf(&quot;sub is %d&quot;,b);
+    c = mul(3,2);
+    printf(&quot;mul is %d&quot;,b);
+}</pre>
+<p>add.c</p>
+<pre>#include&lt;stdio.h&gt;
+#include &quot;calc.h&quot;
+
+int add(int a,int b)
+{
+    return a+b;
+}</pre>
+<p>sub.c</p>
+<pre>#include&lt;stdio.h&gt;
+#include &quot;calc.h&quot;
+
+int sub(int a,int b)
+{
+    return a-b;
+}</pre>
+<p>mul.c</p>
+<pre>#include&lt;stdio.h&gt;
+#include &quot;calc.h&quot;
+
+int mul(int a,int b)
+{
+    return a*b;
+}</pre>
+<p>calc.h</p>
+<pre>int add(int ,int);
+int sub(int,int);
+int mul(int,int);</pre>
+<p>makefile</p>
+<pre>test.exe: main.o add.o sub.o mul.o
+	gcc -o test.exe main.o add.o sub.o mul.o
+
+main.o: main.c calc.h
+	gcc -c main.c
+
+add.o: add.c calc.h
+	gcc -c add.c
+
+sub.o: sub.c calc.h
+	gcc -c sub.c
+
+mul.o: mul.c calc.h
+	gcc -c mul.c
+
+clean:
+	rm *.o *.exe</pre>
+<p>Run make to build test.exe, and make clean to remove the object files and the executable. make rebuilds only the targets whose dependencies have a newer timestamp.</p>
+<figure><img src="images/p1c_files.jpg" alt="Creating the source files (touch, nano) on Ubuntu"><figcaption>Creating the source files (touch, nano) on Ubuntu</figcaption></figure>
+<figure><img src="images/p1c_make.jpg" alt="Creating the makefile and running make"><figcaption>Creating the makefile and running make</figcaption></figure>
+<figure><img src="images/p1c_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 1(c)"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 1(c)</figcaption></figure>
+<h2>Result</h2><p>Ubuntu was installed and configured on a VirtualBox VM, GCC was installed and used to compile and run a C program, and a multi-file program was built automatically using a Makefile.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../index.html">Index</a> &nbsp; <a href="../Practical_2/Practical_2.html">Practical 2 &raquo;</a></div></div></body></html>

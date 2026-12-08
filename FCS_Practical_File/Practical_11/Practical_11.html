@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 11 - Cloud-based Virtual Machine on Google Cloud (Ubuntu)</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 11: Cloud-based Virtual Machine on Google Cloud (Ubuntu)</h1><div class='sub'>Create and configure a cloud-based VM and perform basic Linux operations</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To create and configure a cloud-based virtual machine and perform basic Linux operations on the virtual machine.</p>
+<h2>Objective</h2><p>A cloud-based VM is a software computer hosted on a cloud platform and accessed over the Internet. Here an Ubuntu Linux VM is created on Google Cloud Compute Engine.</p>
+<h2>Learning Outcomes</h2><ul><li>Create an Ubuntu VM on Google Compute Engine.</li><li>Access it through browser SSH.</li><li>Run basic Linux commands to inspect files, memory, disk and OS version.</li></ul>
+<h2>Requirements</h2><ul><li>Google Cloud account</li><li>Internet connection and browser</li></ul>
+<h2>Procedure</h2>
+<p>Step 1: Open Google Cloud Console and sign in with the authorised cloud account.</p>
+<p>Step 2: Navigation Menu -&gt; Compute Engine -&gt; VM Instances -&gt; Create Instance.</p>
+<p>Step 3: Configure the VM:</p>
+<table class="t"><tr><th>Parameter</th><th>Value</th></tr><tr><td>VM Name</td><td>cloud-lab-vm</td></tr><tr><td>Operating System</td><td>Ubuntu Linux</td></tr><tr><td>Machine Type</td><td>Small/basic configuration</td></tr><tr><td>Boot Disk</td><td>Ubuntu</td></tr><tr><td>Network</td><td>Default</td></tr></table>
+<p>Click Create.</p>
+<p>Step 4: Access the VM - find cloud-lab-vm and click SSH. A Linux terminal opens in the browser.</p>
+<h2>Basic Linux operations</h2>
+<table class="t"><tr><th>Operation</th><th>Command</th><th>Purpose</th></tr><tr><td>Current directory</td><td>pwd</td><td>Displays the current working directory</td></tr><tr><td>List files</td><td>ls</td><td>Displays files and folders</td></tr><tr><td>Create directory</td><td>mkdir cloudlab</td><td>Creates a directory named cloudlab</td></tr><tr><td>Change directory</td><td>cd cloudlab</td><td>Moves into the cloudlab directory</td></tr><tr><td>Create file</td><td>echo &quot;Cloud Computing Lab&quot; &gt; test.txt</td><td>Creates test.txt with text</td></tr><tr><td>Display file</td><td>cat test.txt</td><td>Expected output: Cloud Computing Lab</td></tr><tr><td>Current user</td><td>whoami</td><td>Displays the logged-in username</td></tr><tr><td>Memory</td><td>free -h</td><td>Displays RAM usage</td></tr><tr><td>Disk space</td><td>df -h</td><td>Displays available and used disk space</td></tr><tr><td>Linux information</td><td>uname -a</td><td>Displays OS and kernel information</td></tr></table>
+<h2>Result</h2><p>A cloud-based Ubuntu Linux virtual machine was successfully created and configured. Basic Linux operations such as creating directories, creating and displaying files, checking memory, checking disk space and viewing system information were successfully performed.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_10/Practical_10.html">&laquo; Practical 10</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_12/Practical_12.html">Practical 12 &raquo;</a></div></div></body></html>

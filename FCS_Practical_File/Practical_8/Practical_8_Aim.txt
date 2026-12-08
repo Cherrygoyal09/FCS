@@ -1,0 +1,42 @@
+PRACTICAL 8: Basic Linux Command-Line Operations
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - File management, directory navigation, file viewing and obtaining command help
+
+AIM
+To learn and execute basic Linux command-line operations for file management,
+directory navigation, file viewing and obtaining command help through the
+terminal.
+
+OBJECTIVE
+Establish foundational CLI skills: navigating the filesystem hierarchy,
+managing files and directories, inspecting text data and using built-in
+documentation to discover command parameters independently.
+
+LEARNING OUTCOMES
+  1. Navigate the directory tree with absolute and relative paths using pwd, cd and ls.
+  2. Create (touch, mkdir), copy (cp), move/rename (mv) and remove (rm, rmdir) files and directories.
+  3. Inspect files using cat, less, head and tail.
+  4. Retrieve documentation using man, whatis, info and --help.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) terminal
+
+KEY COMMANDS / TOPICS COVERED
+  - pwd, ls -l, ls -la, cd
+  - mkdir -p, touch, cp, mv, rm -i, rmdir
+  - cat -n, less, head -n, tail -n
+  - whatis, --help, man, man -k
+
+FILES IN THIS FOLDER
+  - Practical_8.html  (full write-up: procedure, code, screenshots)
+  - Practical_8_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+File and directory management, navigation, viewing and help commands were
+executed successfully.

@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 7 - Version Control with Git: init, add, commit and log</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 7: Version Control with Git: init, add, commit and log</h1><div class='sub'>Basic version control concepts; repository creation, staging, committing and viewing commit history</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To understand the basic concepts of version control and perform fundamental Git operations: repository creation, staging, committing and viewing commit history.</p>
+<h2>Objective</h2><p>Introduce Distributed Version Control Systems (DVCS) using Git: initialising repositories, managing file states across the working directory, staging area and local repository, and inspecting historical snapshots.</p>
+<h2>Learning Outcomes</h2><ul><li>Distinguish local, staged and committed file states.</li><li>Install and configure Git on Linux, macOS or Windows.</li><li>Initialise a repository (git init) and check tracking status (git status).</li><li>Stage and commit changes with git add and git commit using meaningful messages.</li><li>Inspect history with git log (--oneline, --stat, --graph).</li></ul>
+<h2>Requirements</h2><ul><li>Linux terminal</li><li>Git</li></ul>
+<h2>Installing Git</h2>
+<pre># Ubuntu / Debian
+sudo apt update
+sudo apt install git -y
+
+# Fedora / RHEL
+sudo dnf install git -y
+
+# macOS
+brew install git
+
+# Windows: download the installer from git-scm.com, keep defaults
+# (Git Bash and PATH integration checked)</pre>
+<h2>Initial one-time configuration</h2>
+<pre>git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;your.email@example.com&quot;
+git config --global init.defaultBranch main
+git config --list</pre>
+<h2>Hands-on lab procedure</h2>
+<p>1. Repository initialisation</p>
+<pre>mkdir ~/git_demo
+cd ~/git_demo
+git init</pre>
+<p>2. Creating and inspecting untracked files</p>
+<pre>echo &quot;# Git Fundamentals Demo&quot; &gt; README.md
+echo &quot;console.log(&#x27;Hello Git&#x27;);&quot; &gt; app.js
+git status        # files listed under &#x27;Untracked files&#x27;</pre>
+<p>3. Staging changes</p>
+<pre>git add README.md
+git add .
+git status        # &#x27;Changes to be committed&#x27;</pre>
+<p>4. Committing staged changes</p>
+<pre>git commit -m &quot;Initial commit: Add README.md and app.js&quot;
+git status        # working directory clean</pre>
+<p>5. Modifying files and reviewing differences</p>
+<pre>echo &quot;This lab covers basic Git operations.&quot; &gt;&gt; README.md
+git diff
+git add README.md
+git commit -m &quot;docs: Update README with lab summary&quot;</pre>
+<p>6. Viewing commit history</p>
+<pre>git log
+git log --oneline
+git log --stat</pre>
+<h2>Command summary</h2>
+<table class="t"><tr><th>Command</th><th>Description</th></tr><tr><td>git init</td><td>Initialises a new empty Git repository in the current directory</td></tr><tr><td>git status</td><td>Shows the status of the working directory and staging area</td></tr><tr><td>git add &lt;file&gt;</td><td>Stages the specified file for the next commit snapshot</td></tr><tr><td>git add .</td><td>Stages all modified and untracked files in the current directory</td></tr><tr><td>git commit -m &quot;msg&quot;</td><td>Permanently saves staged changes into repository history</td></tr><tr><td>git diff</td><td>Shows line-by-line differences between working copy and staging area</td></tr><tr><td>git log</td><td>Displays the chronological commit history</td></tr><tr><td>git log --oneline</td><td>Displays history in a simplified one-line format</td></tr></table>
+<h2>Output</h2>
+<figure><img src="images/p7_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 7"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 7</figcaption></figure>
+<h2>Result</h2><p>A Git repository was created, files were staged and committed in two commits, and the commit history was viewed using git log.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_6/Practical_6.html">&laquo; Practical 6</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_8/Practical_8.html">Practical 8 &raquo;</a></div></div></body></html>

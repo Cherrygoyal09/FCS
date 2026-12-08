@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 6 - Linux Memory Management: free, vmstat, malloc and sbrk</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 6: Linux Memory Management: free, vmstat, malloc and sbrk</h1><div class='sub'>Memory management commands: overview, free, vmstat; memory allocation system calls (malloc, sbrk)</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To implement and study Linux memory management commands (free, vmstat) and the memory allocation calls malloc and sbrk, and to analyse how memory is allocated and used by running processes.</p>
+<h2>Objective</h2><p>Understand the Linux virtual-memory architecture, system-wide memory commands (free, vmstat), user-space allocation (malloc) and the kernel calls brk, sbrk and mmap.</p>
+<h2>Learning Outcomes</h2><ul><li>Interpret total, available, used, buffers, page cache and swap using free and vmstat.</li><li>Differentiate VIRT, RSS and SHR for a running process.</li><li>Explain how malloc() uses brk()/sbrk() for small and mmap() for large allocations.</li><li>Inspect a process address space using /proc/[pid]/maps and pmap.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) with gcc, strace, pmap</li><li>Terminal</li></ul>
+<h2>Introduction</h2>
+<ul><li>Pages and page tables: virtual memory is divided into fixed-size pages (typically 4 KB); the MMU translates virtual addresses to physical frames using page tables.</li><li>Lazy allocation (demand paging): allocation gives virtual addresses only; physical pages are assigned when the address is first read or written (minor page fault).</li><li>Page cache and buffers: unused RAM caches disk blocks to speed up file I/O and is reclaimed instantly when applications need it.</li></ul>
+<figure><img src="images/p6_vm_diagram.jpg" alt="Linux process virtual memory layout"><figcaption>Linux process virtual memory layout</figcaption></figure>
+<h2>free command</h2>
+<pre>free [OPTIONS]</pre>
+<table class="t"><tr><th>Flag</th><th>Purpose</th></tr><tr><td>-h</td><td>Human-readable units (M, G)</td></tr><tr><td>-m</td><td>Display in megabytes</td></tr><tr><td>-s &lt;sec&gt;</td><td>Refresh every &lt;sec&gt; seconds</td></tr><tr><td>-t</td><td>Show a total line for RAM + swap</td></tr></table>
+<p>Fields of free -h: total (installed RAM); used (total - free - buff/cache); free (completely unused); shared (tmpfs / IPC); buff/cache (kernel buffers + page cache); available (estimated RAM for new applications without swapping).</p>
+<h2>vmstat command</h2>
+<pre>vmstat [INTERVAL] [COUNT]
+vmstat 1 5     # 5 updates at 1-second intervals</pre>
+<table class="t"><tr><th>Section</th><th>Column</th><th>Description</th></tr><tr><td>Procs</td><td>r / b</td><td>Runnable processes / processes blocked on I/O</td></tr><tr><td>Memory</td><td>swpd, free, buff, cache</td><td>Virtual memory used, idle, buffers, cache (KB)</td></tr><tr><td>Swap</td><td>si / so</td><td>Memory swapped in / out per second</td></tr><tr><td>IO</td><td>bi / bo</td><td>Blocks received from / sent to a block device</td></tr><tr><td>System</td><td>in / cs</td><td>Interrupts per second / context switches per second</td></tr><tr><td>CPU</td><td>us, sy, id, wa</td><td>User, system, idle and I/O-wait time (%)</td></tr></table>
+<h2>malloc vs system calls (brk, sbrk, mmap)</h2>
+<ul><li>brk(addr) / sbrk(increment): adjust the program break (end of the heap); used by malloc() for small allocations (below 128 KB by default in glibc).</li><li>mmap(MAP_ANONYMOUS | MAP_PRIVATE): maps a new block of pages outside the heap; used for large allocations (128 KB and above) and returned to the OS immediately on free().</li><li>malloc(size): library wrapper that manages pooled chunks to minimise costly system calls.</li></ul>
+<h2>Step 1: Baseline memory inspection</h2>
+<pre>free -h
+vmstat 1 3</pre>
+<h2>Step 2: Tracing heap expansion with sbrk() - sbrk_demo.c</h2>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;   // sbrk()
+#include &lt;stdint.h&gt;   // intptr_t
+
+int main() {
+    void *current_brk = sbrk(0);
+    printf(&quot;[START] Current Program Break: %p\n&quot;, current_brk);
+
+    intptr_t increment = 131072;   // 128 KB
+    void *previous_brk = sbrk(increment);
+    void *new_brk = sbrk(0);
+
+    printf(&quot;[AFTER sbrk(+128KB)]\n&quot;);
+    printf(&quot; Previous Break : %p\n&quot;, previous_brk);
+    printf(&quot; New Break      : %p\n&quot;, new_brk);
+    printf(&quot; Address Offset : %ld bytes\n&quot;, (char *)new_brk - (char *)previous_brk);
+
+    sbrk(-increment);              // restore
+    printf(&quot;[RESTORED] Program Break: %p\n&quot;, sbrk(0));
+    return 0;
+}</pre>
+<h2>Step 3: malloc thresholds (heap vs mmap) - observe with strace</h2>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;malloc.h&gt;   // mallopt(), M_MMAP_THRESHOLD
+
+int main() {
+    mallopt(M_MMAP_THRESHOLD, 128 * 1024);   // deterministic threshold
+    printf(&quot;PID: %d\n\n&quot;, getpid());
+
+    size_t small_size = 10 * 1024;           // 10 KB -&gt; heap (brk)
+    printf(&quot;1. Requesting Small Allocation (%zu bytes)...\n&quot;, small_size);
+    void *small_ptr = malloc(small_size);
+    if (small_ptr == NULL) { perror(&quot;Small allocation failed&quot;); return 1; }
+    printf(&quot; Address: %p (Allocated via Heap/brk)\n\n&quot;, small_ptr);
+
+    size_t large_size = 500 * 1024;          // 500 KB -&gt; mmap
+    printf(&quot;2. Requesting Large Allocation (%zu bytes)...\n&quot;, large_size);
+    void *large_ptr = malloc(large_size);
+    if (large_ptr == NULL) { perror(&quot;Large allocation failed&quot;); free(small_ptr); return 1; }
+    printf(&quot; Address: %p (Allocated via mmap)\n\n&quot;, large_ptr);
+
+    printf(&quot;3. Freeing Small Allocation...\n&quot;);
+    free(small_ptr);                         // returned to malloc pool
+    printf(&quot;4. Freeing Large Allocation...\n&quot;);
+    free(large_ptr);                         // returned to OS via munmap()
+    return 0;
+}</pre>
+<h2>Step 4: RSS vs VIRT using /proc/[pid]/maps and pmap</h2>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;   // memset()
+#include &lt;unistd.h&gt;   // getpid()
+
+int main() {
+    printf(&quot;Process PID: %d\n&quot;, getpid());
+    printf(&quot;Press ENTER to allocate virtual memory...&quot;);
+    getchar();
+
+    size_t size = 100 * 1024 * 1024;   // 100 MB
+    char *buffer = (char *)malloc(size);
+    if (buffer == NULL) { perror(&quot;Memory allocation failed&quot;); return 1; }
+    printf(&quot;[MALLOC COMPLETE] Allocated 100MB Virtual Memory.\n&quot;);
+
+    printf(&quot;Press ENTER to touch physical memory (trigger page faults)...&quot;);
+    getchar();
+    memset(buffer, &#x27;A&#x27;, size);         // demand paging
+    printf(&quot;[TOUCH COMPLETE] Written to 100MB Physical Memory.\n&quot;);
+
+    printf(&quot;Press ENTER to exit...&quot;);
+    getchar();
+    free(buffer);
+    return 0;
+}</pre>
+<h2>Output</h2>
+<figure><img src="images/p6_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 6"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 6</figcaption></figure>
+<h2>Result</h2><p>System memory was inspected with free and vmstat, heap growth was traced with sbrk(), malloc behaviour for small and large requests was observed, and virtual versus resident memory was analysed.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_5/Practical_5.html">&laquo; Practical 5</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_7/Practical_7.html">Practical 7 &raquo;</a></div></div></body></html>

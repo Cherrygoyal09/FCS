@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 3 - Directory-oriented Commands: cd, pwd, mkdir, rmdir</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 3: Directory-oriented Commands: cd, pwd, mkdir, rmdir</h1><div class='sub'>Execute directory-oriented commands: cd, pwd, mkdir, rmdir and their options</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To use the directory-oriented Linux commands cd, pwd, mkdir and rmdir with their options to navigate, create and safely remove directories.</p>
+<h2>Objective</h2><p>To manage the Linux filesystem hierarchy using directory-specific utilities: structure creation, absolute and relative traversal, symbolic-link path handling and safe directory cleanup.</p>
+<h2>Learning Outcomes</h2><ul><li>Identify the current working directory using pwd in logical (-L) and physical (-P) modes.</li><li>Navigate the filesystem with cd and its shortcuts.</li><li>Create nested directories and set permissions at creation time using mkdir.</li><li>Remove empty single and nested directories safely using rmdir.</li><li>Apply the options -p, -m, -v, -L and -P.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) terminal</li></ul>
+<h2>i) pwd (Print Working Directory)</h2>
+<p>Prints the full absolute path of the current working directory.</p>
+<pre>pwd [OPTION]</pre>
+<ul><li>-L (Logical): prints $PWD including symbolic link paths (default).</li><li>-P (Physical): resolves all symbolic links and shows the actual physical path.</li></ul>
+<pre># If &#x27;link_dir&#x27; points to &#x27;/var/www/html&#x27;
+cd link_dir
+pwd -L    # /home/user/link_dir
+pwd -P    # /var/www/html</pre>
+<h2>ii) cd (Change Directory)</h2>
+<pre>cd [OPTION] [DIRECTORY]</pre>
+<ul><li>cd or cd ~ : go to the home directory ($HOME).</li><li>cd .. : move up one level.</li><li>cd - : return to the previous directory ($OLDPWD).</li><li>cd / : go to the root directory.</li><li>-P : navigate using physical paths rather than following symbolic links.</li></ul>
+<h2>iii) mkdir (Make Directories)</h2>
+<pre>mkdir [OPTIONS] DIRECTORY...</pre>
+<ul><li>-p (--parents): create parent directories as needed, no error if they exist.</li><li>-m (--mode): set permission bits at creation time.</li><li>-v (--verbose): print a message for every created directory.</li></ul>
+<pre># deep structure with permissions 755 (rwxr-xr-x)
+mkdir -pm 755 app/build/logs/2026</pre>
+<h2>iv) rmdir (Remove Empty Directories)</h2>
+<p>Deletes only empty directories; it refuses to delete folders that contain files.</p>
+<pre>rmdir [OPTIONS] DIRECTORY...</pre>
+<ul><li>-p (--parents): remove the directory and its empty parents.</li><li>-v (--verbose): show a message for each directory processed.</li><li>--ignore-fail-on-non-empty: suppress errors for non-empty directories.</li></ul>
+<pre>rmdir -pv grandparent/parent/nested</pre>
+<h2>Output</h2>
+<figure><img src="images/p3_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 3"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 3</figcaption></figure>
+<h2>Result</h2><p>The commands pwd, cd, mkdir and rmdir were executed with their options and directories were created, traversed and removed successfully.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_2/Practical_2.html">&laquo; Practical 2</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_4/Practical_4.html">Practical 4 &raquo;</a></div></div></body></html>

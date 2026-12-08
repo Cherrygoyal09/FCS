@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 9 - GitHub: Remote Repositories and Synchronisation</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 9: GitHub: Remote Repositories and Synchronisation</h1><div class='sub'>Create and manage a GitHub repository; synchronise local and remote repositories using Git commands</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To create and manage a GitHub repository and synchronise local and remote repositories using basic Git commands.</p>
+<h2>Objective</h2><p>Gain competence in remote version control with Git and GitHub: linking local repositories to remote hosts, publishing code snapshots, cloning repositories and synchronising changes across environments.</p>
+<h2>Learning Outcomes</h2><ul><li>Create and configure a remote repository on GitHub.</li><li>Link a local repository to it using git remote add.</li><li>Publish commits with git push and set upstream tracking with -u.</li><li>Clone a remote repository using git clone.</li><li>Synchronise with git fetch and git pull.</li><li>Inspect remotes using git remote -v.</li></ul>
+<h2>Requirements</h2><ul><li>Git installed</li><li>GitHub account</li><li>SSH key or Personal Access Token (PAT) for authentication</li></ul>
+<h2>Prerequisites</h2>
+<ul><li>Git installed on the local machine.</li><li>A GitHub account (github.com).</li><li>Authentication: an SSH key or a Personal Access Token (PAT) for HTTPS pushes.</li></ul>
+<h2>1. Creating a remote repository on GitHub</h2>
+<ol><li>Log in to GitHub, click + (upper-right) and select New repository.</li><li>Repository name: github-sync-demo.</li><li>Choose Public or Private.</li><li>Uncheck README, .gitignore and license so the remote stays empty.</li><li>Click Create repository.</li><li>Copy the HTTPS or SSH URL (https://github.com/username/github-sync-demo.git).</li></ol>
+<h2>2. Creating and linking the local repository</h2>
+<pre>mkdir ~/github-sync-demo
+cd ~/github-sync-demo
+git init
+echo &quot;# GitHub Synchronization Lab&quot; &gt; README.md
+echo &quot;console.log(&#x27;Sync complete!&#x27;);&quot; &gt; index.js
+git add .
+git commit -m &quot;feat: Initial project setup&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/github-sync-demo.git
+git remote -v</pre>
+<h2>3. Pushing local commits to GitHub</h2>
+<pre>git push -u origin main</pre>
+<p>If prompted over HTTPS, enter your GitHub username and paste the PAT as the password.</p>
+<h2>4. Cloning the remote repository (second machine)</h2>
+<pre>cd ~
+git clone https://github.com/YOUR_USERNAME/github-sync-demo.git cloned_project
+cd ~/cloned_project
+git log --oneline</pre>
+<h2>5. Changing the cloned copy and pushing</h2>
+<pre>echo &quot;New line added from secondary environment.&quot; &gt;&gt; README.md
+git add README.md
+git commit -m &quot;docs: Update README from secondary workspace&quot;
+git push</pre>
+<h2>6. Pulling remote updates into the primary workspace</h2>
+<pre>cd ~/github-sync-demo
+git pull origin main
+cat README.md
+git log --oneline</pre>
+<h2>Command reference</h2>
+<table class="t"><tr><th>Command</th><th>Action</th><th>Notes</th></tr><tr><td>git remote add &lt;name&gt; &lt;url&gt;</td><td>Binds a remote URL to a local alias (usually origin)</td><td>Links local repos to GitHub/GitLab</td></tr><tr><td>git remote -v</td><td>Lists configured remotes and URLs</td><td>Shows fetch and push endpoints</td></tr><tr><td>git push &lt;remote&gt; &lt;branch&gt;</td><td>Uploads local commits to the remote</td><td>Use -u on first push</td></tr><tr><td>git clone &lt;url&gt; [dir]</td><td>Downloads a full remote repository</td><td>Automatically adds origin</td></tr><tr><td>git fetch &lt;remote&gt;</td><td>Downloads updates without merging</td><td>Safe way to inspect incoming changes</td></tr><tr><td>git pull &lt;remote&gt; &lt;branch&gt;</td><td>Fetches and merges remote changes</td><td>fetch + merge</td></tr></table>
+<h2>Output</h2>
+<figure><img src="images/p9_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 9"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 9</figcaption></figure>
+<h2>Result</h2><p>A GitHub repository was created, linked to a local repository, code was pushed, the repository was cloned, and changes were synchronised in both directions using push and pull.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_8/Practical_8.html">&laquo; Practical 8</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_10/Practical_10.html">Practical 10 &raquo;</a></div></div></body></html>

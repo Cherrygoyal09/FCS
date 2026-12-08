@@ -1,0 +1,42 @@
+PRACTICAL 3: Directory-oriented Commands: cd, pwd, mkdir, rmdir
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Execute directory-oriented commands: cd, pwd, mkdir, rmdir and their options
+
+AIM
+To use the directory-oriented Linux commands cd, pwd, mkdir and rmdir with
+their options to navigate, create and safely remove directories.
+
+OBJECTIVE
+To manage the Linux filesystem hierarchy using directory-specific utilities:
+structure creation, absolute and relative traversal, symbolic-link path
+handling and safe directory cleanup.
+
+LEARNING OUTCOMES
+  1. Identify the current working directory using pwd in logical (-L) and physical (-P) modes.
+  2. Navigate the filesystem with cd and its shortcuts.
+  3. Create nested directories and set permissions at creation time using mkdir.
+  4. Remove empty single and nested directories safely using rmdir.
+  5. Apply the options -p, -m, -v, -L and -P.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) terminal
+
+KEY COMMANDS / TOPICS COVERED
+  - pwd -L / -P
+  - cd ~, .., -, /
+  - mkdir -p -m -v
+  - rmdir -p -v --ignore-fail-on-non-empty
+
+FILES IN THIS FOLDER
+  - Practical_3.html  (full write-up: procedure, code, screenshots)
+  - Practical_3_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+The commands pwd, cd, mkdir and rmdir were executed with their options and
+directories were created, traversed and removed successfully.

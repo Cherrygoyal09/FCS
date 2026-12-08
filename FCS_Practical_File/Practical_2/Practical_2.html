@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 2 - Basic Linux Commands: Navigation, File Manipulation and Viewing</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 2: Basic Linux Commands: Navigation, File Manipulation and Viewing</h1><div class='sub'>Navigation (ls, cd), File manipulation (cp, mv, rm), Viewing (cat, less), whereis, whatis and their options</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To build command-line fluency in Linux: navigate the filesystem, copy/move/remove files safely, view file contents, and locate commands and their documentation using whereis and whatis.</p>
+<h2>Objective</h2><p>To navigate the filesystem hierarchy, perform file management operations safely, inspect textual data, and retrieve command locations and manual documentation.</p>
+<h2>Learning Outcomes</h2><ul><li>Navigate the directory tree using absolute and relative paths with cd and ls.</li><li>Copy, move, rename and remove files using cp, mv and rm.</li><li>Inspect text files using cat (whole file) and less (paginated).</li><li>Locate binaries, source and manuals using whereis and whatis.</li><li>Use options (-l, -a, -r, -i, -f) to control execution and prevent accidental data loss.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) terminal with bash</li></ul>
+<h2>Hands-on lab procedure</h2>
+<p>1. Directory creation and navigation setup</p>
+<pre>pwd
+mkdir -p ~/linux_lab/docs
+cd ~/linux_lab</pre>
+<p>2. File creation and manipulation</p>
+<pre>echo &quot;Line 1: Linux system administration&quot; &gt; sample.txt
+echo &quot;Line 2: Command line interface basics&quot; &gt;&gt; sample.txt
+cp -v sample.txt docs/sample_backup.txt
+mv -v sample.txt primary.txt</pre>
+<p>3. Viewing file contents</p>
+<pre>cat -n primary.txt
+less /etc/passwd        # press q to exit</pre>
+<p>4. Binary and documentation inquiry</p>
+<pre>whereis ls
+whatis cat
+whatis less</pre>
+<p>5. Safe directory cleanup</p>
+<pre>cd ~
+rm -r -i ~/linux_lab</pre>
+<h2>Command and options reference</h2>
+<table class="t"><tr><th>Command</th><th>Purpose</th><th>Common options</th></tr><tr><td>ls</td><td>List directory contents</td><td>-l long format; -a show hidden; -h human-readable sizes; -R recursive; -t sort by time</td></tr><tr><td>cd</td><td>Change directory</td><td>~ or none: home; .. parent; - previous; / root</td></tr><tr><td>cp</td><td>Copy files/directories</td><td>-r recursive; -i prompt before overwrite; -v verbose; -u copy only if newer</td></tr><tr><td>mv</td><td>Move / rename</td><td>-i prompt; -f force; -v verbose; -n do not overwrite</td></tr><tr><td>rm</td><td>Remove files/directories</td><td>-r recursive; -f force; -i prompt; -d remove empty directories</td></tr><tr><td>cat</td><td>Display file contents</td><td>-n number all lines; -b number non-empty; -E show $ at line end; -s squeeze blank lines</td></tr><tr><td>less</td><td>Paginated viewer</td><td>-N line numbers; /pattern search; G end; g start; q quit</td></tr><tr><td>whereis</td><td>Locate binary, source and manual</td><td>-b binaries only; -m manuals only; -s sources only</td></tr><tr><td>whatis</td><td>One-line command description</td><td>-w wildcard; -r regular expression</td></tr></table>
+<p>Warning: rm -rf deletes data permanently; there is no trash folder.</p>
+<h2>Output</h2>
+<figure><img src="images/p2_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 2"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 2</figcaption></figure>
+<h2>Result</h2><p>Navigation, file manipulation, file viewing and command-lookup commands were executed successfully on Linux.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_1/Practical_1.html">&laquo; Practical 1</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_3/Practical_3.html">Practical 3 &raquo;</a></div></div></body></html>

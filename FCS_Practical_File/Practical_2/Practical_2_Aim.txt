@@ -1,0 +1,43 @@
+PRACTICAL 2: Basic Linux Commands: Navigation, File Manipulation and Viewing
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Navigation (ls, cd), File manipulation (cp, mv, rm), Viewing (cat, less), whereis, whatis and their options
+
+AIM
+To build command-line fluency in Linux: navigate the filesystem,
+copy/move/remove files safely, view file contents, and locate commands and
+their documentation using whereis and whatis.
+
+OBJECTIVE
+To navigate the filesystem hierarchy, perform file management operations
+safely, inspect textual data, and retrieve command locations and manual
+documentation.
+
+LEARNING OUTCOMES
+  1. Navigate the directory tree using absolute and relative paths with cd and ls.
+  2. Copy, move, rename and remove files using cp, mv and rm.
+  3. Inspect text files using cat (whole file) and less (paginated).
+  4. Locate binaries, source and manuals using whereis and whatis.
+  5. Use options (-l, -a, -r, -i, -f) to control execution and prevent accidental data loss.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) terminal with bash
+
+KEY COMMANDS / TOPICS COVERED
+  - ls, cd
+  - cp, mv, rm
+  - cat, less
+  - whereis, whatis
+
+FILES IN THIS FOLDER
+  - Practical_2.html  (full write-up: procedure, code, screenshots)
+  - Practical_2_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+Navigation, file manipulation, file viewing and command-lookup commands were
+executed successfully on Linux.

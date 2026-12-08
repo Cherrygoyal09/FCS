@@ -1,0 +1,42 @@
+PRACTICAL 10: Cloud Computing Service Models: IaaS, PaaS and SaaS
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Basic concepts of IaaS, PaaS and SaaS with a simple cloud-based practical activity
+
+AIM
+To understand the basic concepts of cloud computing service models - IaaS,
+PaaS and SaaS - and perform a simple cloud-based practical activity.
+
+OBJECTIVE
+Differentiate the three cloud service models and demonstrate IaaS by creating
+a cloud VM, with PaaS and SaaS understood through cloud application platforms
+and online software.
+
+LEARNING OUTCOMES
+  1. Define IaaS, PaaS and SaaS with examples.
+  2. Create and access a cloud VM (IaaS).
+  3. Run basic Linux commands on the cloud VM.
+
+REQUIREMENTS / TOOLS
+  - Google Cloud account (Compute Engine)
+  - Browser access to Google App Engine and Google Docs
+
+KEY COMMANDS / TOPICS COVERED
+  - IaaS: Google Compute Engine, Amazon EC2
+  - PaaS: Google App Engine, Azure App Service
+  - SaaS: Gmail, Google Docs, Microsoft 365
+  - pwd, ls, mkdir, cd, echo, cat
+
+FILES IN THIS FOLDER
+  - Practical_10.html  (full write-up: procedure, code, screenshots)
+  - Practical_10_Aim.txt  (this file)
+
+RESULT
+The IaaS, PaaS and SaaS cloud service models were studied successfully. IaaS
+was practically demonstrated by creating a cloud-based virtual machine, while
+PaaS and SaaS were understood through cloud application platforms and online
+software services.

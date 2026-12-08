@@ -1,0 +1,43 @@
+PRACTICAL 12: Virtualization using Oracle VirtualBox
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Create and use a virtual machine (Ubuntu on Oracle VirtualBox)
+
+AIM
+To understand the concept of virtualization by creating and using a virtual
+machine in a virtualization environment.
+
+OBJECTIVE
+Virtualization lets a physical computer run multiple virtual machines, each
+with its own operating system, CPU allocation, RAM, storage and network
+connection. VirtualBox is virtualization software used to create them.
+
+LEARNING OUTCOMES
+  1. Create a VM in VirtualBox.
+  2. Install Ubuntu in the VM.
+  3. Perform basic Linux operations inside the VM.
+
+REQUIREMENTS / TOOLS
+  - Computer/laptop
+  - Oracle VirtualBox
+  - Ubuntu Linux ISO file
+  - Minimum 4 GB RAM recommended
+  - Internet connection
+
+KEY COMMANDS / TOPICS COVERED
+  - Physical Computer -> VirtualBox -> Virtual Machine -> Ubuntu Linux
+  - VM: Ubuntu-Lab, 2 GB RAM, 20 GB VDI dynamically allocated
+  - pwd, ls, mkdir, cd, echo, cat, uname -a, free -h
+
+FILES IN THIS FOLDER
+  - Practical_12.html  (full write-up: procedure, code, screenshots)
+  - Practical_12_Aim.txt  (this file)
+
+RESULT
+A virtual machine named Ubuntu-Lab was successfully created using VirtualBox.
+Ubuntu Linux was installed and basic Linux operations were performed inside
+it, demonstrating virtualization.

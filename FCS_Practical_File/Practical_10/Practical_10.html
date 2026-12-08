@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 10 - Cloud Computing Service Models: IaaS, PaaS and SaaS</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 10: Cloud Computing Service Models: IaaS, PaaS and SaaS</h1><div class='sub'>Basic concepts of IaaS, PaaS and SaaS with a simple cloud-based practical activity</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To understand the basic concepts of cloud computing service models - IaaS, PaaS and SaaS - and perform a simple cloud-based practical activity.</p>
+<h2>Objective</h2><p>Differentiate the three cloud service models and demonstrate IaaS by creating a cloud VM, with PaaS and SaaS understood through cloud application platforms and online software.</p>
+<h2>Learning Outcomes</h2><ul><li>Define IaaS, PaaS and SaaS with examples.</li><li>Create and access a cloud VM (IaaS).</li><li>Run basic Linux commands on the cloud VM.</li></ul>
+<h2>Requirements</h2><ul><li>Google Cloud account (Compute Engine)</li><li>Browser access to Google App Engine and Google Docs</li></ul>
+<h2>1. IaaS - Infrastructure as a Service</h2>
+<p>Provides basic computing infrastructure such as virtual machines, storage, networks and operating systems through the Internet. Examples: Google Compute Engine, Amazon EC2. In simple words: IaaS = rent a computer/server from the cloud.</p>
+<h2>2. PaaS - Platform as a Service</h2>
+<p>Provides a ready-to-use platform for developing and deploying applications; the provider manages servers, operating system and infrastructure. Examples: Google App Engine, Microsoft Azure App Service. PaaS = develop and run your application without managing the server.</p>
+<h2>3. SaaS - Software as a Service</h2>
+<p>Provides complete applications through the Internet without installing or managing the underlying infrastructure. Examples: Gmail, Google Docs, Microsoft 365. SaaS = use software online.</p>
+<h2>Difference between IaaS, PaaS and SaaS</h2>
+<table class="t"><tr><th>Model</th><th>Meaning</th><th>Example</th></tr><tr><td>IaaS</td><td>Provides infrastructure</td><td>Google Compute Engine</td></tr><tr><td>PaaS</td><td>Provides a platform to develop applications</td><td>Google App Engine</td></tr><tr><td>SaaS</td><td>Provides ready-to-use software</td><td>Google Docs</td></tr></table>
+<p>IaaS -&gt; Infrastructure,  PaaS -&gt; Platform,  SaaS -&gt; Software</p>
+<h2>Quick implementation</h2>
+<p>Part A - IaaS</p>
+<ol><li>Open Google Cloud Console.</li><li>Go to Compute Engine -&gt; VM Instances -&gt; Create Instance.</li><li>Enter VM name cloud-lab, operating system Ubuntu Linux, a small/basic machine configuration, and click Create.</li><li>After the VM is created, click SSH; a Linux terminal opens.</li><li>Run the commands below.</li></ol>
+<pre>pwd                          # current directory
+ls                           # files and folders
+mkdir cloudlab               # create a directory
+cd cloudlab                  # enter it
+echo &quot;Hello Cloud&quot; &gt; test.txt   # create a file
+cat test.txt                 # display the file</pre>
+<p>Observation: a virtual machine was created and accessed through the cloud and basic Linux commands ran successfully. This demonstrates IaaS.</p>
+<p>Part B - PaaS: open Google App Engine. PaaS lets developers deploy applications without managing the physical server and most of the underlying infrastructure. The application can be developed and deployed using the cloud platform. This demonstrates PaaS.</p>
+<p>Part C - SaaS: open Google Docs, create a new document, type a few lines, save and share it. No server or operating system needs to be managed. This demonstrates SaaS.</p>
+<h2>Result</h2><p>The IaaS, PaaS and SaaS cloud service models were studied successfully. IaaS was practically demonstrated by creating a cloud-based virtual machine, while PaaS and SaaS were understood through cloud application platforms and online software services.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_9/Practical_9.html">&laquo; Practical 9</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_11/Practical_11.html">Practical 11 &raquo;</a></div></div></body></html>

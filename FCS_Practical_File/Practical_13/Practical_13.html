@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 13 - System Performance Monitoring: top, htop, vmstat, iostat, free</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 13: System Performance Monitoring: top, htop, vmstat, iostat, free</h1><div class='sub'>Monitor CPU utilisation, memory usage, disk activity and running processes</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To analyse computer system performance by monitoring CPU utilisation, memory usage, disk activity and running processes using the Linux commands top, htop, vmstat, iostat and free.</p>
+<h2>Objective</h2><p>Use Linux monitoring tools to observe CPU, memory, swap, disk I/O and process behaviour.</p>
+<h2>Learning Outcomes</h2><ul><li>Monitor CPU and processes using top and htop.</li><li>Observe system activity using vmstat.</li><li>Observe disk I/O using iostat.</li><li>Check memory and swap using free -h.</li></ul>
+<h2>Requirements</h2><ul><li>Computer/laptop or Ubuntu virtual machine</li><li>Ubuntu/Linux operating system</li><li>Terminal</li></ul>
+<h2>Theory</h2>
+<table class="t"><tr><th>Command</th><th>Purpose</th></tr><tr><td>top</td><td>Displays running processes and CPU/memory usage</td></tr><tr><td>htop</td><td>Interactive view of running processes and system resources</td></tr><tr><td>vmstat</td><td>Displays CPU, memory, processes and system activity</td></tr><tr><td>iostat</td><td>Displays CPU and disk I/O statistics</td></tr><tr><td>free</td><td>Displays memory and swap usage</td></tr></table>
+<h2>Procedure</h2>
+<p>Step 1: Open the Terminal in Ubuntu.</p>
+<p>Step 2: Monitor CPU and processes using top. It displays CPU and memory utilisation, running processes, PID and per-process CPU and memory usage. Press q to exit.</p>
+<pre>top</pre>
+<p>Step 3: Monitor using htop (interactive display of CPU, memory, processes, PIDs and per-process CPU). Press F10 to exit.</p>
+<pre>sudo apt update
+sudo apt install htop     # if not installed
+htop</pre>
+<p>Step 4: Monitor with vmstat; observe process information, memory, swap, CPU and system activity. Press Ctrl + C to stop continuous monitoring.</p>
+<pre>vmstat
+vmstat 2       # every 2 seconds</pre>
+<p>Step 5: Monitor disk activity with iostat; observe CPU utilisation and disk read/write operations. Press Ctrl + C to stop.</p>
+<pre>sudo apt install sysstat    # if iostat is not available
+iostat
+iostat 2</pre>
+<p>Step 6: Monitor memory with free; the -h option prints human-readable values. Observe total, used, free, available and swap memory.</p>
+<pre>free -h</pre>
+<h2>Observation table</h2>
+<table class="t"><tr><th>S.No.</th><th>Command</th><th>Parameter monitored</th></tr><tr><td>1</td><td>top</td><td>CPU &amp; processes</td></tr><tr><td>2</td><td>htop</td><td>CPU, memory &amp; processes</td></tr><tr><td>3</td><td>vmstat</td><td>CPU &amp; memory</td></tr><tr><td>4</td><td>iostat</td><td>Disk activity</td></tr><tr><td>5</td><td>free -h</td><td>Memory &amp; swap</td></tr></table>
+<h2>Output</h2>
+<figure><img src="images/p13_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 13"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 13</figcaption></figure>
+<h2>Result</h2><p>The performance of the Linux system was analysed by monitoring CPU utilisation, memory usage, disk activity and running processes using top, htop, vmstat, iostat and free.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_12/Practical_12.html">&laquo; Practical 12</a> &nbsp; <a href="../index.html">Index</a></div></div></body></html>

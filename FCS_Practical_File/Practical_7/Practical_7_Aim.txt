@@ -1,0 +1,45 @@
+PRACTICAL 7: Version Control with Git: init, add, commit and log
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Basic version control concepts; repository creation, staging, committing and viewing commit history
+
+AIM
+To understand the basic concepts of version control and perform fundamental
+Git operations: repository creation, staging, committing and viewing commit
+history.
+
+OBJECTIVE
+Introduce Distributed Version Control Systems (DVCS) using Git: initialising
+repositories, managing file states across the working directory, staging area
+and local repository, and inspecting historical snapshots.
+
+LEARNING OUTCOMES
+  1. Distinguish local, staged and committed file states.
+  2. Install and configure Git on Linux, macOS or Windows.
+  3. Initialise a repository (git init) and check tracking status (git status).
+  4. Stage and commit changes with git add and git commit using meaningful messages.
+  5. Inspect history with git log (--oneline, --stat, --graph).
+
+REQUIREMENTS / TOOLS
+  - Linux terminal
+  - Git
+
+KEY COMMANDS / TOPICS COVERED
+  - git config
+  - git init, git status
+  - git add, git commit -m
+  - git diff
+  - git log, git log --oneline, git log --stat
+
+FILES IN THIS FOLDER
+  - Practical_7.html  (full write-up: procedure, code, screenshots)
+  - Practical_7_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+A Git repository was created, files were staged and committed in two commits,
+and the commit history was viewed using git log.

@@ -1,0 +1,44 @@
+PRACTICAL 5: Process Management using fork(), exec() and wait()
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Create and manage processes using system calls; parent-child relationships and process lifecycle in Linux
+
+AIM
+To write programs that create and manage processes using the system calls
+fork(), exec() and wait(), and to study parent-child relationships and process
+lifecycle behaviour in Linux.
+
+OBJECTIVE
+Hands-on experience of POSIX process management: process creation, memory-
+space duplication, executable image replacement, parent-child synchronisation
+and lifecycle states.
+
+LEARNING OUTCOMES
+  1. Create child processes using fork() and branch on the returned PID.
+  2. Replace a process image with a new executable using the exec() family.
+  3. Synchronise parent and child using wait()/waitpid() and read the child's exit status.
+  4. Analyse process states, PID/PPID and hierarchy using ps and pstree.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) with gcc
+  - Terminal
+
+KEY COMMANDS / TOPICS COVERED
+  - fork(), getpid(), getppid()
+  - execlp()
+  - wait(), WIFEXITED(), WEXITSTATUS()
+  - gcc -Wall
+
+FILES IN THIS FOLDER
+  - Practical_5.html  (full write-up: procedure, code, screenshots)
+  - Practical_5_Aim.txt  (this file)
+  - images/  (1 screenshot(s))
+
+RESULT
+Child processes were created with fork(), a process image was replaced with
+exec(), and the parent synchronised with the child using wait() and read exit
+code 42.

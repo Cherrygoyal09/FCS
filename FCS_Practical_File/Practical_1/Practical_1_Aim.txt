@@ -1,0 +1,52 @@
+PRACTICAL 1: Linux Installation, GCC Compiler and Makefile
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - a) Installation: Configuration & Customisations of Linux
+  - b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+  - c) Time stamping, Automating the execution using makefile
+
+AIM
+(a) To install and configure a Linux distribution (Ubuntu) on an Oracle
+VirtualBox virtual machine. (b) To understand the GCC toolchain and compile
+and execute a C program on Linux. (c) To automate compilation of a multi-file
+C program using a Makefile.
+
+OBJECTIVE
+Install and configure Linux on a VirtualBox VM; understand how GCC turns C
+source into machine binaries (preprocessing, compilation, assembly, linking);
+and use make to rebuild only the files that changed.
+
+LEARNING OUTCOMES
+  1. Prepare the environment: download and install Oracle VM VirtualBox and a Linux ISO (e.g. Ubuntu).
+  2. Configure the VM with suitable RAM, CPU cores and virtual disk size.
+  3. Boot from the ISO, complete the Linux setup wizard and create the initial user.
+  4. Explain the role and modular structure (Frontend, Middle-end, Backend) of GCC.
+  5. Differentiate the four stages of compilation: Preprocessing, Compilation, Assembly and Linking.
+  6. Use GCC flags (-E, -S, -c, -o, -Wall) and inspect intermediate files (.i, .s, .o).
+  7. Write a Makefile with targets, dependencies and a clean rule to automate the build.
+
+REQUIREMENTS / TOOLS
+  - Oracle VM VirtualBox
+  - Ubuntu ISO image
+  - GCC (build-essential) and make
+  - Terminal / text editor (nano, vi)
+
+KEY COMMANDS / TOPICS COVERED
+  - VirtualBox VM creation (RAM, VDI disk, dynamic allocation)
+  - gcc --version, sudo apt update, sudo apt install build-essential
+  - gcc hello.c -o hello, ./hello
+  - makefile targets: test.exe, main.o, add.o, sub.o, mul.o, clean
+
+FILES IN THIS FOLDER
+  - Practical_1.html  (full write-up: procedure, code, screenshots)
+  - Practical_1_Aim.txt  (this file)
+  - images/  (18 screenshot(s))
+
+RESULT
+Ubuntu was installed and configured on a VirtualBox VM, GCC was installed and
+used to compile and run a C program, and a multi-file program was built
+automatically using a Makefile.

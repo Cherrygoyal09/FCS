@@ -1,0 +1,45 @@
+PRACTICAL 6: Linux Memory Management: free, vmstat, malloc and sbrk
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Memory management commands: overview, free, vmstat; memory allocation system calls (malloc, sbrk)
+
+AIM
+To implement and study Linux memory management commands (free, vmstat) and the
+memory allocation calls malloc and sbrk, and to analyse how memory is
+allocated and used by running processes.
+
+OBJECTIVE
+Understand the Linux virtual-memory architecture, system-wide memory commands
+(free, vmstat), user-space allocation (malloc) and the kernel calls brk, sbrk
+and mmap.
+
+LEARNING OUTCOMES
+  1. Interpret total, available, used, buffers, page cache and swap using free and vmstat.
+  2. Differentiate VIRT, RSS and SHR for a running process.
+  3. Explain how malloc() uses brk()/sbrk() for small and mmap() for large allocations.
+  4. Inspect a process address space using /proc/[pid]/maps and pmap.
+
+REQUIREMENTS / TOOLS
+  - Linux (Ubuntu) with gcc, strace, pmap
+  - Terminal
+
+KEY COMMANDS / TOPICS COVERED
+  - free -h
+  - vmstat 1 3
+  - sbrk(), brk(), mmap()
+  - malloc(), mallopt(), free()
+  - /proc/[pid]/maps, pmap
+
+FILES IN THIS FOLDER
+  - Practical_6.html  (full write-up: procedure, code, screenshots)
+  - Practical_6_Aim.txt  (this file)
+  - images/  (2 screenshot(s))
+
+RESULT
+System memory was inspected with free and vmstat, heap growth was traced with
+sbrk(), malloc behaviour for small and large requests was observed, and
+virtual versus resident memory was analysed.

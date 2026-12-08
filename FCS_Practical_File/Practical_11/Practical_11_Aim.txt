@@ -1,0 +1,41 @@
+PRACTICAL 11: Cloud-based Virtual Machine on Google Cloud (Ubuntu)
+======================================================================
+
+Subject : Fundamentals of Computer Science (26CSE0107)
+Name    : Cherry Goyal   Roll No: 2610990693   Group: G10
+
+Sub-parts:
+  - Create and configure a cloud-based VM and perform basic Linux operations
+
+AIM
+To create and configure a cloud-based virtual machine and perform basic Linux
+operations on the virtual machine.
+
+OBJECTIVE
+A cloud-based VM is a software computer hosted on a cloud platform and
+accessed over the Internet. Here an Ubuntu Linux VM is created on Google Cloud
+Compute Engine.
+
+LEARNING OUTCOMES
+  1. Create an Ubuntu VM on Google Compute Engine.
+  2. Access it through browser SSH.
+  3. Run basic Linux commands to inspect files, memory, disk and OS version.
+
+REQUIREMENTS / TOOLS
+  - Google Cloud account
+  - Internet connection and browser
+
+KEY COMMANDS / TOPICS COVERED
+  - Compute Engine -> VM instances -> Create instance
+  - pwd, ls, mkdir, cd, echo, cat
+  - whoami, free -h, df -h, uname -a
+
+FILES IN THIS FOLDER
+  - Practical_11.html  (full write-up: procedure, code, screenshots)
+  - Practical_11_Aim.txt  (this file)
+
+RESULT
+A cloud-based Ubuntu Linux virtual machine was successfully created and
+configured. Basic Linux operations such as creating directories, creating and
+displaying files, checking memory, checking disk space and viewing system
+information were successfully performed.

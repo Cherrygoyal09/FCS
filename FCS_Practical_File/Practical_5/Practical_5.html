@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 5 - Process Management using fork(), exec() and wait()</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 5: Process Management using fork(), exec() and wait()</h1><div class='sub'>Create and manage processes using system calls; parent-child relationships and process lifecycle in Linux</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To write programs that create and manage processes using the system calls fork(), exec() and wait(), and to study parent-child relationships and process lifecycle behaviour in Linux.</p>
+<h2>Objective</h2><p>Hands-on experience of POSIX process management: process creation, memory-space duplication, executable image replacement, parent-child synchronisation and lifecycle states.</p>
+<h2>Learning Outcomes</h2><ul><li>Create child processes using fork() and branch on the returned PID.</li><li>Replace a process image with a new executable using the exec() family.</li><li>Synchronise parent and child using wait()/waitpid() and read the child&#x27;s exit status.</li><li>Analyse process states, PID/PPID and hierarchy using ps and pstree.</li></ul>
+<h2>Requirements</h2><ul><li>Linux (Ubuntu) with gcc</li><li>Terminal</li></ul>
+<h2>1. Basic process creation with fork()</h2>
+<p>Spawn a child process and inspect the Process IDs (PID) and Parent Process IDs (PPID). Create fork_demo.c:</p>
+<pre>#include &lt;stdio.h&gt;     // printf(), perror()
+#include &lt;stdlib.h&gt;    // exit(), EXIT_FAILURE
+#include &lt;unistd.h&gt;    // fork(), getpid(), getppid()
+#include &lt;sys/types.h&gt; // pid_t
+
+int main() {
+    pid_t pid = fork();
+    if (pid &lt; 0) {
+        perror(&quot;Fork failed&quot;);
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        // Child execution path
+        printf(&quot;[CHILD] PID: %d | Parent PID (PPID): %d\n&quot;, getpid(), getppid());
+    } else {
+        // Parent execution path
+        printf(&quot;[PARENT] PID: %d | Spawned Child PID: %d\n&quot;, getpid(), pid);
+    }
+    return 0;
+}</pre>
+<pre>gcc -Wall fork_demo.c -o fork_demo
+./fork_demo</pre>
+<h2>2. Replacing the process image with exec()</h2>
+<p>Use execlp() in the child to overwrite its memory space with a new program (here ls -l). Create exec_demo.c:</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/types.h&gt;
+
+int main() {
+    pid_t pid = fork();
+    if (pid &lt; 0) {
+        perror(&quot;Fork failed&quot;);
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        printf(&quot;[CHILD] Replacing process image with &#x27;ls -l&#x27;...\n&quot;);
+        // execlp(file, arg0, arg1, ..., NULL)
+        execlp(&quot;ls&quot;, &quot;ls&quot;, &quot;-l&quot;, NULL);
+        // reached ONLY if execlp fails
+        perror(&quot;execlp failed&quot;);
+        exit(EXIT_FAILURE);
+    } else {
+        printf(&quot;[PARENT] Child spawned. Parent continuing execution...\n&quot;);
+    }
+    return 0;
+}</pre>
+<pre>gcc -Wall exec_demo.c -o exec_demo
+./exec_demo</pre>
+<h2>3. Parent-child synchronisation with wait()</h2>
+<p>The parent blocks until the child finishes, then reads the child&#x27;s termination status. Create wait_demo.c:</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;sys/wait.h&gt;   // wait(), WIFEXITED(), WEXITSTATUS()
+
+int main() {
+    int status;
+    pid_t pid = fork();
+    if (pid &lt; 0) {
+        perror(&quot;Fork failed&quot;);
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        printf(&quot;[CHILD] Working... sleeping for 2 seconds.\n&quot;);
+        sleep(2);
+        printf(&quot;[CHILD] Exiting with status code 42.\n&quot;);
+        exit(42);
+    } else {
+        printf(&quot;[PARENT] Waiting for child (PID: %d) to complete...\n&quot;, pid);
+        pid_t terminated_child = wait(&amp;status);
+        if (WIFEXITED(status)) {
+            printf(&quot;[PARENT] Child PID %d finished normally with exit code: %d\n&quot;,
+                   terminated_child, WEXITSTATUS(status));
+        }
+    }
+    return 0;
+}</pre>
+<pre>gcc -Wall wait_demo.c -o wait_demo
+./wait_demo</pre>
+<h2>Output</h2>
+<figure><img src="images/p5_sample.jpg" alt="Sample output (Ubuntu 24.04 cloud VM), Experiment 5"><figcaption>Sample output (Ubuntu 24.04 cloud VM), Experiment 5</figcaption></figure>
+<h2>Result</h2><p>Child processes were created with fork(), a process image was replaced with exec(), and the parent synchronised with the child using wait() and read exit code 42.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_4/Practical_4.html">&laquo; Practical 4</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_6/Practical_6.html">Practical 6 &raquo;</a></div></div></body></html>

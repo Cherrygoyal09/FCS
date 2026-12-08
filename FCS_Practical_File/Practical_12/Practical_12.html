@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 12 - Virtualization using Oracle VirtualBox</title><style>
+body{font-family:'Times New Roman',Georgia,serif;color:#111;margin:0;background:#f4f4f4;line-height:1.5}
+.page{max-width:900px;margin:20px auto;background:#fff;padding:28px 40px;border:1px solid #ccc}
+.hdr{border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:14px}
+.hdr table{width:100%}.hdr td{vertical-align:middle}
+.subj{text-align:right;font-weight:bold;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}
+h3{font-size:15px;margin:14px 0 4px}
+.sub{margin:0 0 8px;font-style:italic;font-size:14px}
+pre{background:#f1f3f5;border:1px solid #d0d4d9;border-left:4px solid #1f6feb;padding:8px 10px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;page-break-inside:avoid}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+table.t th,table.t td{border:1px solid #666;padding:4px 7px;text-align:left;vertical-align:top}
+table.t th{background:#e6e6e6}
+figure{margin:12px 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #bbb}
+figcaption{font-size:12.5px;font-style:italic;margin-top:3px}
+.info td{padding:2px 10px 2px 0;font-size:14px}
+.nav{margin-top:20px;font-size:14px}
+.footer{margin-top:18px;border-top:1px solid #999;padding-top:4px;font-size:12.5px}
+.pb{page-break-before:always}
+</style></head><body><div class="page">
+
+<div class="hdr"><table><tr><td><img src="images/logo.jpg" height="48" alt="Chitkara University"></td>
+<td class="subj">Fundamentals of Computer Science (26CSE0107)</td></tr></table></div>
+<h1>Practical 12: Virtualization using Oracle VirtualBox</h1><div class='sub'>Create and use a virtual machine (Ubuntu on Oracle VirtualBox)</div>
+<table class="info"><tr><td><b>Name:</b> Cherry Goyal</td><td><b>Roll No:</b> 2610990693</td><td><b>Group:</b> G10</td></tr></table>
+<h2>Aim</h2><p>To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.</p>
+<h2>Objective</h2><p>Virtualization lets a physical computer run multiple virtual machines, each with its own operating system, CPU allocation, RAM, storage and network connection. VirtualBox is virtualization software used to create them.</p>
+<h2>Learning Outcomes</h2><ul><li>Create a VM in VirtualBox.</li><li>Install Ubuntu in the VM.</li><li>Perform basic Linux operations inside the VM.</li></ul>
+<h2>Requirements</h2><ul><li>Computer/laptop</li><li>Oracle VirtualBox</li><li>Ubuntu Linux ISO file</li><li>Minimum 4 GB RAM recommended</li><li>Internet connection</li></ul>
+<h2>Concept</h2>
+<p>Physical Computer -&gt; VirtualBox -&gt; Virtual Machine -&gt; Ubuntu Linux</p>
+<h2>Part A - Procedure</h2>
+<p>Step 1: Download and install Oracle VirtualBox, then open it.</p>
+<p>Step 2: Create a virtual machine - click New, enter the name Ubuntu-Lab, select Linux as type and Ubuntu (64-bit) as version, click Next.</p>
+<p>Step 3: Allocate memory - approximately 2048 MB (2 GB) RAM, click Next.</p>
+<p>Step 4: Create virtual hard disk - &#x27;Create a virtual hard disk now&#x27; -&gt; Create -&gt; VDI (VirtualBox Disk Image) -&gt; Next -&gt; Dynamically allocated -&gt; Next -&gt; size approximately 20 GB -&gt; Create.</p>
+<p>Step 5: Install Ubuntu - select the VM and click Start; choose the Ubuntu ISO when prompted; follow the installer; create a username and password; complete the installation. Ubuntu now runs inside the VM.</p>
+<h2>Part B - Using the virtual machine</h2>
+<p>Start Ubuntu-Lab and open the Terminal.</p>
+<pre>pwd
+ls
+mkdir lab
+cd lab
+echo &quot;Virtualization Lab&quot; &gt; test.txt
+cat test.txt        # Virtualization Lab
+uname -a
+free -h</pre>
+<h2>Observation</h2>
+<table class="t"><tr><th>S.No.</th><th>Activity</th><th>Observation</th></tr><tr><td>1</td><td>Virtualization software</td><td>Oracle VirtualBox</td></tr><tr><td>2</td><td>Virtual machine name</td><td>Ubuntu-Lab</td></tr><tr><td>3</td><td>Guest operating system</td><td>Ubuntu Linux</td></tr><tr><td>4</td><td>RAM allocated</td><td>2 GB</td></tr><tr><td>5</td><td>Virtual disk</td><td>20 GB</td></tr><tr><td>6</td><td>Directory created</td><td>lab</td></tr><tr><td>7</td><td>File created</td><td>test.txt</td></tr><tr><td>8</td><td>File content</td><td>Virtualization Lab</td></tr></table>
+<h2>Result</h2><p>A virtual machine named Ubuntu-Lab was successfully created using VirtualBox. Ubuntu Linux was installed and basic Linux operations were performed inside it, demonstrating virtualization.</p>
+<div class="footer">Cherry Goyal 2610990693 G10 &nbsp;|&nbsp; Fundamentals of Computer Science (26CSE0107)</div>
+<div class="nav"><a href="../Practical_11/Practical_11.html">&laquo; Practical 11</a> &nbsp; <a href="../index.html">Index</a> &nbsp; <a href="../Practical_13/Practical_13.html">Practical 13 &raquo;</a></div></div></body></html>
